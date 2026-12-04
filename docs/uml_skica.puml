@@ -1,0 +1,103 @@
+@startuml PacMan
+
+skinparam monochrome true
+
+skinparam shadowing false
+
+skinparam classAttributeIconSize 0
+
+skinparam linetype ortho
+
+
+
+title Skica UML dijagrama - Pac-Man (Pitch 1)
+
+
+
+class Game {
+
+    -string title
+
+    -level: Level
+
+    -player: Player
+
+}
+
+class Player {
+
+    -title name
+
+    -level: Level*
+
+}
+
+class Level {
+
+    -ghosts: vector<Ghost>
+
+    -pellets: vector<Pellet>
+
+}
+
+class Ghost {
+
+    +Ghost()
+
+}
+
+
+
+class Maze {
+
++Maze()
+
+}
+
+class Pellet {
+
+    +Pellet()
+
+}
+
+
+
+class Direction {
+
+    -Up
+
+    -Down
+
+    -Right
+
+    -Left
+
+
+
+}
+
+class Entity {
+
+}
+
+Game "1" *-- "1..*" Level
+
+Game "1" *-- "1" Player
+
+Player "1" --> "1" Level
+
+Level "1" *-- "1..*" Ghost
+
+Level "1" *-- "1..*" Pellet
+
+Level "1" *-- "1" Maze
+
+Player "1" --> "1" Entity
+
+Ghost "1" --> "1" Entity
+
+Entity "1" *-- "1" Direction
+
+
+
+@enduml
