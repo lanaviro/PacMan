@@ -1,20 +1,66 @@
 #include <SFML/Graphics.hpp>
 
 #include <optional>
+#include <vector>
 
-// Najmanji program: otvori prozor i zatvori ga na X.
+
 int main() {
-    sf::RenderWindow window(sf::VideoMode({800, 600}), "SFML radi");
+    const int KVADRAT = 24;
+    const int W = 19;
+    const int H = 21;
+
+    std::vector<std::vector<int>> maze = {
+        {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
+        {1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1},
+        {1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1},
+        {1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1},
+        {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+        {1,0,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,0,1},
+        {1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1},
+        {1,1,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,1,1},
+        {0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0},
+        {1,1,1,1,0,1,0,1,1,0,1,1,0,1,0,1,1,1,1},
+        {0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0},
+        {1,1,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,1},
+        {0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0},
+        {1,1,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,1},
+        {1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1},
+        {1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1},
+        {1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1},
+        {1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,1},
+        {1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1},
+        {1,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1},
+        {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
+    };
+
+
+    sf::RenderWindow window(sf::VideoMode({W * KVADRAT, H * KVADRAT}), "Pac-Man");
     window.setFramerateLimit(60);
+    
+    sf::RectangleShape kvadrati({float(KVADRAT - 1), float(KVADRAT - 1)});
+
+
 
     while (window.isOpen()) {
-        // SFML 3: pollEvent vraca std::optional; is<...>() provjerava vrstu eventa.
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
 
-        window.clear(sf::Color(245, 245, 245));
+        window.clear(sf::Color(10, 10, 30));
+
+
+        for (int y = 0; y < H; ++y) {
+            for (int x = 0; x < W; ++x) {
+                if (maze[y][x] == 1) {
+                    kvadrati.setFillColor(sf::Color(0,150,255));
+                    kvadrati.setPosition({float(x * KVADRAT), float(y * KVADRAT)});
+                    window.draw(kvadrati);
+                }
+            }
+        }
         window.display();
     }
+    return 0;
 }
+
